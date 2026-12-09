@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-130900-3A57-CaoWeiZhangDeBruijnQuadraticGain",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The directed de Bruijn graph $B_{q,d}$ has as vertices the length-$d$ words over $\\{1,\\ldots,q\\}$. It has an edge from $(x_1,\\ldots,x_d)$ to $(y_1,\\ldots,y_d)$ when $x_{i+1}=y_i$ for every $1\\le i<d$. A subgraph is path-unique if, for each positive integer $k$ and each ordered pair of vertices, it contains at most one directed walk of length $k$ between those vertices. Walks may repeat vertices. Write $\\gamma(q,d)$ for the maximum number of edges in such a subgraph. The normalized limit\n$$\nM(d)=\\lim_{q\\to\\infty}\\frac{\\gamma(q,d)}{q^{d+1}}\n$$\nexists for each fixed $d$. The paper gives the lower bound $M(d)\\ge (d-1)/(d+1)$.\n\nCan this lower bound be increased by $\\Omega(d^{-2})$? Equivalently, do there exist a real constant $c>0$ and an integer $D\\ge 3$ such that for every integer $d\\ge D$,\n$$\nM(d)\\ge \\frac{d-1}{d+1}+\\frac{c}{d^2}\\,?\n$$",
+          "title": "Cao–Wei–Zhang’s Question on a Quadratic Gain for Path-Unique de Bruijn Subgraphs",
+          "value": "The question asks for a uniform improvement on the density furnished by the paper’s ordered multipartite construction as the dimension grows."
+        },
+        "zh": {
+          "statement": "有向 de Bruijn 图 $B_{q,d}$ 的顶点是字母表 $\\{1,\\ldots,q\\}$ 上所有长度为 $d$ 的词。如果对每个 $1\\le i<d$ 都有 $x_{i+1}=y_i$，则从 $(x_1,\\ldots,x_d)$ 到 $(y_1,\\ldots,y_d)$ 有一条有向边。若对每个正整数 $k$ 和每个有序顶点对，子图中从起点到终点长度为 $k$ 的有向游走至多有一条，就称该子图路径唯一。游走允许重复顶点。记 $\\gamma(q,d)$ 为这类子图的最大边数。对每个固定的 $d$，归一化极限\n$$\nM(d)=\\lim_{q\\to\\infty}\\frac{\\gamma(q,d)}{q^{d+1}}\n$$\n存在。原文给出下界 $M(d)\\ge (d-1)/(d+1)$。\n\n这个下界能否提高 $\\Omega(d^{-2})$？等价地，是否存在实常数 $c>0$ 和整数 $D\\ge 3$，使得每个整数 $d\\ge D$ 都满足\n$$\nM(d)\\ge \\frac{d-1}{d+1}+\\frac{c}{d^2}\\,?\n$$",
+          "title": "Cao、Wei 与 Zhang 关于路径唯一 de Bruijn 子图下界二次增益的问题",
+          "value": "本题考察维数增大时，能否统一提高原文有序多部构造所给出的密度下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiacheng Cao",
+          "Xin Wei",
+          "Xiande Zhang"
+        ],
+        "locator": "arXiv:2611.32249v1, Section V, p. 9, paragraph immediately above Table I. First posed in Section IV-A, p. 7, after Lemma IV.1.",
+        "path": "README.md",
+        "prior_credit": "Cao, Wei and Zhang prove the baseline in Lemma IV.1 and pose the improvement question in Sections IV-A and V. The TrureTuring declaration D5.S1.Words.DeBruijn.PathUnique.result proves a lower-limit bound with gain d^(d−1)/(d+1)^(d+1) for every d ≥ 1. The dossier records the comparison with 1/(4d²) for d ≥ 3, yielding c = 1/4 and D = 3.",
+        "revision": "8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
+        "sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655"
+      },
+      "state": "preparing",
+      "target_digest": "1e96105ae0458544d9267e81b2f791451c90d8506ef3c2a012a222cc7910fb16"
+    }
+  }
 }
