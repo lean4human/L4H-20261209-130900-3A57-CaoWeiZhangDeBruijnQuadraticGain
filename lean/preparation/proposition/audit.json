@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d=1 the overlap has zero positions and every ordered pair of letters, including a loop, has exactly one edge word.",
+      "clause": "directed-graph",
+      "conclusion": "Every edge word gives an ordered pair satisfying overlap. Conversely, each overlapping ordered pair determines its joined word uniquely.",
+      "definitions": "Fin d → Fin q encodes words after renumbering letters by adding one. The prefix gives the source and the suffix gives the target.",
+      "dependencies": "Fin.castSucc and Fin.succ select consecutive blocks of length d. The common positions give the overlap from source suffix to target prefix.",
+      "hypotheses": "At positive dimension the prefix and suffix cover all positions of the length-(d+1) word. This holds throughout the target range d≥D≥3.",
+      "nonvacuity": "For q=1 and positive d the constant word is a vertex and the constant length-(d+1) word represents its loop.",
+      "quantifiers": "For each positive alphabet size q and dimension d, a vertex has one letter at every position and adjacency tests every overlapping position.",
+      "scope_and_credit": "Cao, Wei and Zhang define the graph in Definition I.1 on p. 2. The edge-word identification also appears in Theorem I.1 and Section II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is included, and repeated traversals of a retained loop are compared at their prescribed positive length.",
+      "clause": "walk-uniqueness",
+      "conclusion": "Equality of the sequences says there is at most one walk at those endpoints and length. The order of the endpoints is preserved.",
+      "definitions": "A walk has k+1 consecutive vertices and each step has a retained edge word witnessing its ordered pair. The vertices may repeat.",
+      "dependencies": "The walk uses the directed endpoints from the edge-word encoding. Each consecutive pair uses a witness belonging to the chosen edge set.",
+      "hypotheses": "Both sequences must follow the same retained edge set and agree at indices zero and Fin.last k. The natural length k can be any positive integer.",
+      "nonvacuity": "The empty edge set has no positive walks. A graph consisting of a single loop also satisfies the predicate since its vertex sequence is fixed at each length.",
+      "quantifiers": "The predicate compares any two walks of every fixed positive length k with the same start and the same end, covering all ordered pairs of vertices.",
+      "scope_and_credit": "Definition I.2 on p. 2 imposes uniqueness on walks of all positive lengths. It distinguishes walks from paths with pairwise distinct vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occurs via the empty set and the number of ambient edge words q^(d+1) bounds each cardinality from above.",
+      "clause": "edge-maximum",
+      "conclusion": "The admissible sizes form a nonempty bounded subset of the natural numbers. Its attained supremum is the largest allowed edge count γ(q,d).",
+      "definitions": "Each candidate is a finite set of length-(d+1) edge words. Its Finset.card counts the corresponding distinct directed edges.",
+      "dependencies": "Attainment follows from the finite ambient word type and the natural-number supremum of a nonempty bounded set. The graph comparison uses the edge-word bijection.",
+      "hypotheses": "The candidate must satisfy PathUnique. Extending a subgraph by isolated vertices preserves its positive walks and edge count.",
+      "nonvacuity": "The empty set is admissible for all q and d. A single retained loop gives cardinality one for positive q and d.",
+      "quantifiers": "For fixed positive q and d, the natural-number supremum ranges over cardinalities of all path-unique retained edge sets.",
+      "scope_and_credit": "The definition of γ(q,d) just before Theorem I.1 on p. 2 takes the maximum over path-unique subgraphs of B_{q,d}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter atTop eventually has q≥1 and a positive denominator. The q=0 value belongs to a finite initial segment and has no effect.",
+      "clause": "normalized-limit",
+      "conclusion": "The ordinary limit equals the lower limit by convergence, and Lemma III.2 identifies the ordinary limit with the paper’s M(d).",
+      "definitions": "The real sequence has terms γ(q,d) divided by the full edge count q^(d+1). The lower limit along Filter.atTop is the frozen density.",
+      "dependencies": "Theorem I.2 attributes convergence to Hofmeister et al. [9]. Lemma III.2 identifies the limit with the ordered multipartite extremal limit.",
+      "hypotheses": "The paper establishes ordinary convergence for every fixed positive d. All tested dimensions in the frozen target are positive.",
+      "nonvacuity": "The positive-q ratios lie in [0,1], since zero is an admissible edge count and the full edge count bounds γ.",
+      "quantifiers": "The dimension d stays fixed as the natural alphabet size q tends to infinity. The outer quantification over d appears in the target.",
+      "scope_and_credit": "Theorem I.2 on p. 3 and Lemma III.2 on p. 6 justify reading the frozen lower limit of the γ sequence as M(d).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=3 the baseline equals one half. A choice of D=3 includes this dimension, and larger cutoffs describe a later tail.",
+      "clause": "baseline",
+      "conclusion": "The baseline is a lower bound for M(d) and appears on the lower-bound side of the target inequality, where the gain is added.",
+      "definitions": "The quotient is the real number (d−1)/(d+1). Its numerator uses real subtraction and its denominator is positive in the stated range.",
+      "dependencies": "Lemma IV.1 proves the baseline with an ordered multipartite construction. Lemma III.2 identifies the limiting densities.",
+      "hypotheses": "The dimension satisfies d≥D≥3 for the improvement. Each such dimension is in the positive range of the cited baseline.",
+      "nonvacuity": "The baseline is strictly below one at every positive d, leaving room relative to the ambient density ceiling for a positive correction.",
+      "quantifiers": "Lemma IV.1 gives the baseline for each positive dimension. The target uses it for every natural dimension d at or above D.",
+      "scope_and_credit": "Cao, Wei and Zhang establish the baseline in Lemma IV.1 and Theorem I.3. The question asks for a uniform increase of that lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every d on the tail is positive and has nonzero squared denominator. The question permits any cutoff at least three.",
+      "clause": "quadratic-gain",
+      "conclusion": "The augmented baseline is at most the normalized density. This is the affirmative claim that a quadratic-scale lower-bound improvement exists.",
+      "definitions": "A gain of scale Ω(d⁻²) in Section V is expressed as the correction c/d² in the lower bound on the eventual dimension range.",
+      "dependencies": "The dimension asymptotic applies to M(d), which is already the alphabet-size limit at fixed dimension. The two limits have distinct variables.",
+      "hypotheses": "The formula requires c>0 and D≥3. A cutoff for an eventual estimate can be increased to at least three while preserving the estimate.",
+      "nonvacuity": "The tail contains D and all larger natural numbers. Strict positivity of c makes the correction strictly positive at every tested d.",
+      "quantifiers": "The positive real c and natural cutoff D are chosen before the universal d. That same pair must work at every dimension d≥D.",
+      "scope_and_credit": "Cao, Wei and Zhang pose the Ω(d⁻²) question on p. 9 and discuss a Θ(d⁻²) lower-bound improvement on p. 7. The exact M(d) request is a separate clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb9d8577e16118d4862ae676b7acd971400b48f50b05524800759f82b4346a2f",
+  "repository": "lean4human/L4H-20261209-130900-3A57-CaoWeiZhangDeBruijnQuadraticGain",
+  "reviewer_operation": "site-review-eHMDMlIUr4_YevacOQjyLLETYCgoxqvz4iHbaRyngKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README defines the directed graph, all-length walk uniqueness, extremal edge count and normalized limit before stating the baseline and the eventual lower-bound question. The six clauses cover those components. Definitions I.1–I.2 support the graph and walks. Theorem I.2 and Lemma III.2 identify the lower limit with M(d). Lemma IV.1 and the paragraph above Table I fix the baseline and the direction of its requested improvement. The request for exact M(d) at selected dimensions belongs to a separate source entry.",
+  "source_digest": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655",
+  "target_id": "proposition"
+}
