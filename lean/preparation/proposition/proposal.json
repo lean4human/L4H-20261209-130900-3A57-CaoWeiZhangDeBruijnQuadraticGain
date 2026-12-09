@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The directed de Bruijn graph $B_{q,d}$ has as vertices the length-$d$ words over $\\{1,\\ldots,q\\}$. It has an edge from $(x_1,\\ldots,x_d)$ to $(y_1,\\ldots,y_d)$ when $x_{i+1}=y_i$ for every $1\\le i<d$.",
+      "id": "directed-graph",
+      "lean_fragment": "abbrev CaoWeiZhangDeBruijn.Word (q d : ℕ) := Fin d → Fin q\n\n/-- The source of the edge encoded by a length-`d+1` word. -/\ndef CaoWeiZhangDeBruijn.source {q d : ℕ}\n    (e : CaoWeiZhangDeBruijn.Word q (d + 1)) : CaoWeiZhangDeBruijn.Word q d :=\n  fun i => e i.castSucc\n\n/-- The target of the edge encoded by a length-`d+1` word. -/\ndef CaoWeiZhangDeBruijn.target {q d : ℕ}\n    (e : CaoWeiZhangDeBruijn.Word q (d + 1)) : CaoWeiZhangDeBruijn.Word q d :=\n  fun i => e i.succ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subgraph is path-unique if, for each positive integer $k$ and each ordered pair of vertices, it contains at most one directed walk of length $k$ between those vertices. Walks may repeat vertices.",
+      "id": "walk-uniqueness",
+      "lean_fragment": "def CaoWeiZhangDeBruijn.IsWalk {q d k : ℕ}\n    (edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1)))\n    (w : Fin (k + 1) → CaoWeiZhangDeBruijn.Word q d) : Prop :=\n  ∀ i : Fin k, ∃ e ∈ edges,\n    CaoWeiZhangDeBruijn.source e = w i.castSucc ∧\n      CaoWeiZhangDeBruijn.target e = w i.succ\n\n/-- Walks of the same positive length and with the same endpoints coincide. -/\ndef CaoWeiZhangDeBruijn.PathUnique {q d : ℕ}\n    (edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1))) : Prop :=\n  ∀ (k : ℕ), 0 < k →\n    ∀ w w' : Fin (k + 1) → CaoWeiZhangDeBruijn.Word q d,\n      CaoWeiZhangDeBruijn.IsWalk edges w → CaoWeiZhangDeBruijn.IsWalk edges w' →\n      w 0 = w' 0 → w (Fin.last k) = w' (Fin.last k) → w = w'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\gamma(q,d)$ for the maximum number of edges in such a subgraph.",
+      "id": "edge-maximum",
+      "lean_fragment": "noncomputable def CaoWeiZhangDeBruijn.gamma (q d : ℕ) : ℕ :=\n  sSup {n | ∃ edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1)),\n    CaoWeiZhangDeBruijn.PathUnique edges ∧ edges.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized limit\n$$\nM(d)=\\lim_{q\\to\\infty}\\frac{\\gamma(q,d)}{q^{d+1}}\n$$\nexists for each fixed $d$.",
+      "id": "normalized-limit",
+      "lean_fragment": "noncomputable def CaoWeiZhangDeBruijn.density (d : ℕ) : ℝ :=\n  Filter.liminf\n    (fun q : ℕ => (CaoWeiZhangDeBruijn.gamma q d : ℝ) / (q : ℝ) ^ (d + 1))\n    Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper gives the lower bound $M(d)\\ge (d-1)/(d+1)$.",
+      "id": "baseline",
+      "lean_fragment": "((d : ℝ) - 1) / ((d : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can this lower bound be increased by $\\Omega(d^{-2})$? Equivalently, do there exist a real constant $c>0$ and an integer $D\\ge 3$ such that for every integer $d\\ge D$,\n$$\nM(d)\\ge \\frac{d-1}{d+1}+\\frac{c}{d^2}\\,?\n$$",
+      "id": "quadratic-gain",
+      "lean_fragment": "  ∃ c : ℝ, 0 < c ∧ ∃ D : ℕ, 3 ≤ D ∧\n    ∀ d : ℕ, D ≤ d →\n      ((d : ℝ) - 1) / ((d : ℝ) + 1) + c / (d : ℝ) ^ 2 ≤\n        CaoWeiZhangDeBruijn.density d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that eventual lower bound with one positive real constant and one dimension cutoff. It uses the lower limit of the normalized maximum edge count at fixed dimension.",
+      "credit": "Cao, Wei and Zhang prove the baseline in Lemma IV.1 and pose the improvement in Sections IV-A and V. The limit for fixed dimension is attributed to Hofmeister et al. [9]. The fixed TrureTuring theorem gives a quantitative lower-limit estimate for its own edge maximum.",
+      "motivation": "Cao, Wei and Zhang ask whether the lower bound from their ordered multipartite construction can be increased uniformly by a positive multiple of d⁻² for all sufficiently large dimensions.",
+      "statement": "The directed de Bruijn graph $B_{q,d}$ has as vertices the length-$d$ words over $\\{1,\\ldots,q\\}$. It has an edge from $(x_1,\\ldots,x_d)$ to $(y_1,\\ldots,y_d)$ when $x_{i+1}=y_i$ for every $1\\le i<d$. A subgraph is path-unique if, for each positive integer $k$ and each ordered pair of vertices, it contains at most one directed walk of length $k$ between those vertices. Walks may repeat vertices. Write $\\gamma(q,d)$ for the maximum number of edges in such a subgraph. The normalized limit\n$$\nM(d)=\\lim_{q\\to\\infty}\\frac{\\gamma(q,d)}{q^{d+1}}\n$$\nexists for each fixed $d$. The paper gives the lower bound $M(d)\\ge (d-1)/(d+1)$.\n\nCan this lower bound be increased by $\\Omega(d^{-2})$? Equivalently, do there exist a real constant $c>0$ and an integer $D\\ge 3$ such that for every integer $d\\ge D$,\n$$\nM(d)\\ge \\frac{d-1}{d+1}+\\frac{c}{d^2}\\,?\n$$",
+      "title": "Cao–Wei–Zhang’s Question on a Quadratic Gain for Path-Unique de Bruijn Subgraphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题用同一个正实常数和同一个维数阈值表述所求下界，并以固定维数时最大边数归一化序列的下极限定义密度。",
+      "credit": "Cao、Wei 和 Zhang 在引理 IV.1 证明基准下界，在第 IV-A 节和第 V 节提出改进问题。定理 I.2 将固定维数时的收敛归于 Hofmeister 等人。固定的 TrureTuring 声明对其边数最大值给出定量下极限估计。",
+      "motivation": "Cao、Wei 和 Zhang 询问能否在维数充分大时，把有序多部构造给出的下界统一提高一个正的 d⁻² 倍数。",
+      "statement": "有向 de Bruijn 图 $B_{q,d}$ 的顶点是字母表 $\\{1,\\ldots,q\\}$ 上所有长度为 $d$ 的词。如果对每个 $1\\le i<d$ 都有 $x_{i+1}=y_i$，则从 $(x_1,\\ldots,x_d)$ 到 $(y_1,\\ldots,y_d)$ 有一条有向边。若对每个正整数 $k$ 和每个有序顶点对，子图中从起点到终点长度为 $k$ 的有向游走至多有一条，就称该子图路径唯一。游走允许重复顶点。记 $\\gamma(q,d)$ 为这类子图的最大边数。对每个固定的 $d$，归一化极限\n$$\nM(d)=\\lim_{q\\to\\infty}\\frac{\\gamma(q,d)}{q^{d+1}}\n$$\n存在。原文给出下界 $M(d)\\ge (d-1)/(d+1)$。\n\n这个下界能否提高 $\\Omega(d^{-2})$？等价地，是否存在实常数 $c>0$ 和整数 $D\\ge 3$，使得每个整数 $d\\ge D$ 都满足\n$$\nM(d)\\ge \\frac{d-1}{d+1}+\\frac{c}{d^2}\\,?\n$$",
+      "title": "Cao、Wei 与 Zhang 关于路径唯一 de Bruijn 子图下界二次增益的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-130900-3A57-CaoWeiZhangDeBruijnQuadraticGain",
+  "review_scope": {
+    "boundary_cases": "The walk predicate admits loops and repeated vertices. The q=0 term is outside the eventual positive alphabet-size tail. The cutoff D≥3 puts the gain on positive dimensions.",
+    "correspondence": {
+      "conclusion": "The paper’s baseline (d−1)/(d+1), augmented by c/d², is at most M(d) throughout the dimension tail.",
+      "correspondence": "The edge-word bijection identifies the finite candidate maxima. Theorem I.2 and Lemma III.2 identify their normalized lower limit with M(d). The existential and universal quantifiers express the Section V lower-bound question.",
+      "definitions": "A word encodes a vertex and a word one letter longer encodes the edge from its prefix to its suffix. Equal-length positive walks with matching endpoints coincide. The natural supremum gives the attained maximal cardinality.",
+      "hypotheses": "Alphabet sizes and dimensions in the paper are positive integers. The alphabet-size limit is at fixed d, and the uniform witnesses c>0 and D≥3 must work for every natural d≥D.",
+      "reviewer": "site-review-eHMDMlIUr4_YevacOQjyLLETYCgoxqvz4iHbaRyngKM",
+      "scope": "This is the affirmative formulation of the general lower-bound improvement. Section V also requests exact density at selected dimensions. Problem I.2 seeks exact finite γ(q,d).",
+      "source_statement": "Section V, p. 9, immediately above Table I asks for an Ω(d⁻²) improvement of the lower bound for general d. Section IV-A, p. 7, raises the same lower-bound question."
+    },
+    "dependencies": "Definitions I.1–I.2 give the graph and walks. Theorem I.2 gives convergence, Lemma III.2 identifies M(d), and Lemma IV.1 gives the baseline. The target uses Mathlib finite sets, natural suprema and filter liminf.",
+    "domains": "The finite words use Fin d and Fin q, the walk length k and cutoff D are natural numbers, and the constant and normalized density lie in ℝ.",
+    "nonvacuity": "The empty edge set makes the extremal domain nonempty and the ambient word count bounds all sizes. Every finite cutoff leaves an infinite dimension tail, where the correction is strictly positive.",
+    "preparer": "site-publication-8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
+    "reviewer": "site-review-eHMDMlIUr4_YevacOQjyLLETYCgoxqvz4iHbaRyngKM",
+    "source_sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655",
+    "target_digest": "1e96105ae0458544d9267e81b2f791451c90d8506ef3c2a012a222cc7910fb16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiacheng Cao",
+      "Xin Wei",
+      "Xiande Zhang"
+    ],
+    "locator": "arXiv:2611.32249v1, Section V, p. 9, paragraph immediately above Table I. First posed in Section IV-A, p. 7, after Lemma IV.1.",
+    "path": "README.md",
+    "prior_credit": "Cao, Wei and Zhang prove the baseline in Lemma IV.1 and pose the improvement question in Sections IV-A and V. The TrureTuring declaration D5.S1.Words.DeBruijn.PathUnique.result proves a lower-limit bound with gain d^(d−1)/(d+1)^(d+1) for every d ≥ 1. The dossier records the comparison with 1/(4d²) for d ≥ 3, yielding c = 1/4 and D = 3.",
+    "revision": "8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
+    "sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655"
+  },
+  "source_digest": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655",
+  "sources": {
+    "README.md": {
+      "sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Order.LiminfLimsup\n\n/-- Length-`d` words over an alphabet of size `q`. -/\nabbrev CaoWeiZhangDeBruijn.Word (q d : ℕ) := Fin d → Fin q\n\n/-- The source of the edge encoded by a length-`d+1` word. -/\ndef CaoWeiZhangDeBruijn.source {q d : ℕ}\n    (e : CaoWeiZhangDeBruijn.Word q (d + 1)) : CaoWeiZhangDeBruijn.Word q d :=\n  fun i => e i.castSucc\n\n/-- The target of the edge encoded by a length-`d+1` word. -/\ndef CaoWeiZhangDeBruijn.target {q d : ℕ}\n    (e : CaoWeiZhangDeBruijn.Word q (d + 1)) : CaoWeiZhangDeBruijn.Word q d :=\n  fun i => e i.succ\n\n/-- The vertex sequence follows the retained edges at each step. -/\ndef CaoWeiZhangDeBruijn.IsWalk {q d k : ℕ}\n    (edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1)))\n    (w : Fin (k + 1) → CaoWeiZhangDeBruijn.Word q d) : Prop :=\n  ∀ i : Fin k, ∃ e ∈ edges,\n    CaoWeiZhangDeBruijn.source e = w i.castSucc ∧\n      CaoWeiZhangDeBruijn.target e = w i.succ\n\n/-- Walks of the same positive length and with the same endpoints coincide. -/\ndef CaoWeiZhangDeBruijn.PathUnique {q d : ℕ}\n    (edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1))) : Prop :=\n  ∀ (k : ℕ), 0 < k →\n    ∀ w w' : Fin (k + 1) → CaoWeiZhangDeBruijn.Word q d,\n      CaoWeiZhangDeBruijn.IsWalk edges w → CaoWeiZhangDeBruijn.IsWalk edges w' →\n      w 0 = w' 0 → w (Fin.last k) = w' (Fin.last k) → w = w'\n\n/-- The maximum number of retained edges in a path-unique subgraph. -/\nnoncomputable def CaoWeiZhangDeBruijn.gamma (q d : ℕ) : ℕ :=\n  sSup {n | ∃ edges : Finset (CaoWeiZhangDeBruijn.Word q (d + 1)),\n    CaoWeiZhangDeBruijn.PathUnique edges ∧ edges.card = n}\n\n/-- By Theorem I.2 and Lemma III.2 this lower limit is the paper's `M(d)`. -/\nnoncomputable def CaoWeiZhangDeBruijn.density (d : ℕ) : ℝ :=\n  Filter.liminf\n    (fun q : ℕ => (CaoWeiZhangDeBruijn.gamma q d : ℝ) / (q : ℝ) ^ (d + 1))\n    Filter.atTop\n\n/-- Cao, Wei and Zhang, arXiv:2611.32249v1, Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ D : ℕ, 3 ≤ D ∧\n    ∀ d : ℕ, D ≤ d →\n      ((d : ℝ) - 1) / ((d : ℝ) + 1) + c / (d : ℝ) ^ 2 ≤\n        CaoWeiZhangDeBruijn.density d\n",
+    "state": "preparing",
+    "target_digest": "1e96105ae0458544d9267e81b2f791451c90d8506ef3c2a012a222cc7910fb16"
+  },
+  "target_id": "proposition"
+}
