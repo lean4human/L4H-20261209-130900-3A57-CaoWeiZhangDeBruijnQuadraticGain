@@ -24,6 +24,30 @@
           "value": "本题考察维数增大时，能否统一提高原文有序多部构造所给出的密度下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The walk predicate admits loops and repeated vertices. The q=0 term is outside the eventual positive alphabet-size tail. The cutoff D≥3 puts the gain on positive dimensions.",
+        "correspondence": {
+          "conclusion": "The paper’s baseline (d−1)/(d+1), augmented by c/d², is at most M(d) throughout the dimension tail.",
+          "correspondence": "The edge-word bijection identifies the finite candidate maxima. Theorem I.2 and Lemma III.2 identify their normalized lower limit with M(d). The existential and universal quantifiers express the Section V lower-bound question.",
+          "definitions": "A word encodes a vertex and a word one letter longer encodes the edge from its prefix to its suffix. Equal-length positive walks with matching endpoints coincide. The natural supremum gives the attained maximal cardinality.",
+          "hypotheses": "Alphabet sizes and dimensions in the paper are positive integers. The alphabet-size limit is at fixed d, and the uniform witnesses c>0 and D≥3 must work for every natural d≥D.",
+          "reviewer": "site-review-eHMDMlIUr4_YevacOQjyLLETYCgoxqvz4iHbaRyngKM",
+          "scope": "This is the affirmative formulation of the general lower-bound improvement. Section V also requests exact density at selected dimensions. Problem I.2 seeks exact finite γ(q,d).",
+          "source_statement": "Section V, p. 9, immediately above Table I asks for an Ω(d⁻²) improvement of the lower bound for general d. Section IV-A, p. 7, raises the same lower-bound question."
+        },
+        "dependencies": "Definitions I.1–I.2 give the graph and walks. Theorem I.2 gives convergence, Lemma III.2 identifies M(d), and Lemma IV.1 gives the baseline. The target uses Mathlib finite sets, natural suprema and filter liminf.",
+        "domains": "The finite words use Fin d and Fin q, the walk length k and cutoff D are natural numbers, and the constant and normalized density lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "31bc3c7e831661bdb999310d449566f10067a36ee15906cb331cd3b56a138c1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb9d8577e16118d4862ae676b7acd971400b48f50b05524800759f82b4346a2f"
+        },
+        "nonvacuity": "The empty edge set makes the extremal domain nonempty and the ambient word count bounds all sizes. Every finite cutoff leaves an infinite dimension tail, where the correction is strictly positive.",
+        "preparer": "site-publication-8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
+        "reviewer": "site-review-eHMDMlIUr4_YevacOQjyLLETYCgoxqvz4iHbaRyngKM",
+        "source_sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655",
+        "target_digest": "1e96105ae0458544d9267e81b2f791451c90d8506ef3c2a012a222cc7910fb16"
+      },
       "source": {
         "authors": [
           "Jiacheng Cao",
@@ -36,7 +60,7 @@
         "revision": "8bffa8e36cfc569c639ccd4ceab3ca8c1a9a9c9f",
         "sha256": "18f9d3c7db54d4ff593d2cfe7a7b4907cf059bd68d2bb46fafc088f92fc1f655"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e96105ae0458544d9267e81b2f791451c90d8506ef3c2a012a222cc7910fb16"
     }
   }
